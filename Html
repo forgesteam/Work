@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROJECTHUB | Secure Access</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: #070713;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.orb {
+  position: fixed;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: .5;
+  pointer-events: none;
+  animation: float 10s infinite alternate;
+}
+
+.orb.one { background: #713cff; top: -100px; left: -100px; }
+.orb.two { background: #126cff; bottom: -120px; right: -100px; }
+
+@keyframes float {
+  to { transform: translate(80px, 60px) scale(1.2); }
+}
+
+.card {
+  width: 100%;
+  max-width: 700px;
+  padding: 45px;
+  border-radius: 28px;
+  background: #ffffff0c;
+  border: 1px solid #ffffff25;
+  backdrop-filter: blur(25px);
+  box-shadow: 0 25px 100px #0009;
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 55px;
+}
+
+.logo { font-weight: 900; letter-spacing: 2px; }
+.logo span { color: #a78bfa; }
+
+.status { color: #86efac; font-size: 11px; }
+
+.tag {
+  color: #a78bfa;
+  font-size: 12px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(38px, 7vw, 65px);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+h1 span {
+  background: linear-gradient(90deg,#a78bfa,#60a5fa,#e879f9);
+  background-clip: text;
+  color: transparent;
+}
+
+.description {
+  color: #aaaabd;
+  line-height: 1.8;
+}
+
+.project {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  margin-top: 35px;
+  background: #ffffff09;
+  border: 1px solid #ffffff20;
+  border-radius: 15px;
+}
+
+.project-icon {
+  background: linear-gradient(135deg,#713cff,#2563eb);
+  padding: 17px;
+  border-radius: 13px;
+}
+
+.project-info { flex: 1; }
+.project-info p { color: #999; font-size: 12px; margin-top: 7px; }
+
+button {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.launch, .verify {
+  width: 100%;
+  padding: 19px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 13px;
+  color: white;
+  font-size: 15px;
+  background: linear-gradient(100deg,#713cff,#2868ff,#a855f7);
+  background-size: 200%;
+  transition: .3s;
+}
+
+.launch:hover, .verify:hover {
+  transform: translateY(-3px);
+  background-position: right;
+  box-shadow: 0 10px 35px #713cff66;
+}
+
+.footer {
+  margin-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  color: #77778f;
+  font-size: 10px;
+}
+
+/* Security modal */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #03030bdc;
+  backdrop-filter: blur(12px);
+  display: none;
+  place-items: center;
+  padding: 20px;
+  z-index: 10;
+}
+
+.overlay.active { display: grid; }
+
+.modal {
+  width: 100%;
+  max-width: 390px;
+  padding: 35px 28px;
+  text-align: center;
+  border-radius: 24px;
+  background: #141426;
+  border: 1px solid #ffffff25;
+  box-shadow: 0 25px 100px #000a;
+  animation: popup .35s ease;
+}
+
+@keyframes popup {
+  from { opacity: 0; transform: scale(.85) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.lock {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.modal h2 { margin-bottom: 12px; }
+
+.modal p {
+  color: #9999b0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.code-input {
+  width: 100%;
+  margin-top: 25px;
+  padding: 17px;
+  border-radius: 12px;
+  border: 1px solid #ffffff30;
+  outline: none;
+  background: #090916;
+  color: white;
+  text-align: center;
+  font-size: 25px;
+  letter-spacing: 12px;
+}
+
+.code-input:focus { border-color: #8b5cf6; }
+
+.message {
+  min-height: 20px;
+  margin-top: 15px;
+  font-size: 12px;
+  color: #fb7185;
+}
+
+.cancel {
+  background: transparent;
+  border: none;
+  color: #9999b0;
+  margin-top: 20px;
+  padding: 10px;
+}
+
+@media(max-width:500px) {
+  .card { padding: 30px 22px; }
+  .header { margin-bottom: 40px; }
+  .footer { gap: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+<main class="card">
+  <div class="header">
+    <div class="logo">PROJECT<span>HUB.</span></div>
+    <div class="status">● SYSTEM READY</div>
+  </div>
+
+  <div class="tag">YOUR CREATIVE WORKSPACE</div>
+
+  <h1>Ideas become<br><span>reality.</span></h1>
+
+  <p class="description">
+    Your creative project is ready. Enter your secure
+    workspace to continue designing and editing.
+  </p>
+
+  <div class="project">
+    <div class="project-icon">✦</div>
+    <div class="project-info">
+      <h3>My Canva Project</h3>
+      <p>Canva Editor · Editable Project</p>
+    </div>
+  </div>
+
+  <button class="launch" onclick="showSecurity()">
+    LAUNCH PROJECT ↗
+  </button>
+
+  <div class="footer">
+    <span>POWERED BY CANVA</span>
+    <span>SECURE ACCESS ✦</span>
+  </div>
+</main>
+
+<!-- SECURITY WINDOW -->
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="lock">🔐</div>
+
+    <h2>Restricted Access</h2>
+
+    <p>
+      This workspace is protected.
+      Enter your four-digit access code to continue.
+    </p>
+
+    <form onsubmit="verifyCode(event)">
+      <input
+        class="code-input"
+        id="code"
+        type="password"
+        inputmode="numeric"
+        maxlength="4"
+        pattern="[0-9]{4}"
+        placeholder="••••"
+        autocomplete="off"
+        required
+        aria-label="Four-digit access code"
+      >
+
+      <div class="message" id="message"></div>
+
+      <button class="verify" type="submit">
+        VERIFY ACCESS →
+      </button>
+    </form>
+
+    <button class="cancel" onclick="closeSecurity()">
+      CANCEL
+    </button>
+  </div>
+</div>
+
+<script>
+const ACCESS_CODE = "0004";
+
+const CANVA_URL =
+"https://www.canva.com/design/DAHc4NdmXkE/9mW16Av0t1hHup0Y1_RNoQ/edit";
+
+function showSecurity() {
+  document.getElementById("overlay").classList.add("active");
+  document.getElementById("code").focus();
+}
+
+function closeSecurity() {
+  document.getElementById("overlay").classList.remove("active");
+  document.getElementById("code").value = "";
+  document.getElementById("message").textContent = "";
+}
+
+function verifyCode(event) {
+  event.preventDefault();
+
+  const input = document.getElementById("code");
+  const message = document.getElementById("message");
+
+  if (input.value === ACCESS_CODE) {
+    message.style.color = "#86efac";
+    message.textContent = "Access granted! Opening workspace...";
+
+    setTimeout(() => {
+      window.location.href = CANVA_URL;
+    }, 600);
+
+  } else {
+    message.style.color = "#fb7185";
+    message.textContent = "Incorrect code. Access denied.";
+    input.value = "";
+    input.focus();
+  }
+}
+</script>
+
+</body>
+</html>
